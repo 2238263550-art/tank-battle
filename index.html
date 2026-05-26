@@ -688,14 +688,14 @@
         ctx.fillRect(x, y, TILE_SIZE, TILE_SIZE);
         ctx.fillStyle = '#007700';
         for (let i = 0; i < 5; i++) {
-            const tx = x + Math.floor(Math.random() * (TILE_SIZE - 6));
-            const ty = y + Math.floor(Math.random() * (TILE_SIZE - 6));
+            const tx = x + 2 + (i * 5) % (TILE_SIZE - 6);
+            const ty = y + 1 + ((i * 7 + 3) % (TILE_SIZE - 6));
             ctx.fillRect(tx, ty, 6, 6);
         }
         ctx.fillStyle = '#009900';
         for (let i = 0; i < 4; i++) {
-            const tx = x + 2 + Math.floor(i * 5);
-            const ty = y + 2 + Math.floor((i % 3) * 7);
+            const tx = x + 2 + (i * 5);
+            const ty = y + 2 + ((i % 3) * 7);
             ctx.fillRect(tx, ty, 4, 4);
         }
     }
@@ -1544,7 +1544,7 @@
         document.getElementById('stage-screen').classList.remove('hidden');
         document.getElementById('stage-num').textContent = currentLevel + 1;
 
-        stageTimer = 120;
+        stageTimer = 60;
     }
 
     function initLevel() {
@@ -1734,10 +1734,14 @@
 
     // ==================== GAME LOOP ====================
     function gameLoop() {
-        update();
-        draw();
-        requestAnimationFrame(gameLoop);
+        try {
+            update();
+            draw();
+        } catch(e) {
+            console.error('Game loop error:', e);
+        }
     }
+    setInterval(gameLoop, 16);
 
     // ==================== INPUT ====================
     document.addEventListener('keydown', (e) => {
