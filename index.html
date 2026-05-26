@@ -579,15 +579,11 @@
         map[18][10] = TILE.BASE;
         map[19][9] = TILE.BASE;
         map[19][10] = TILE.BASE;
-        // Surround base with bricks
+        // Surround base with bricks (leave col 8 clear for player spawn)
         map[17][8] = TILE.BRICK;
         map[17][9] = TILE.BRICK;
         map[17][10] = TILE.BRICK;
         map[17][11] = TILE.BRICK;
-        map[18][8] = TILE.BRICK;
-        map[19][8] = TILE.BRICK;
-        map[18][11] = TILE.BRICK;
-        map[19][11] = TILE.BRICK;
 
         baseDestroyed = false;
     }
@@ -1457,8 +1453,7 @@
 
     function fortifyBase() {
         const positions = [
-            [17, 8], [17, 9], [17, 10], [17, 11],
-            [18, 8], [19, 8], [18, 11], [19, 11]
+            [17, 8], [17, 9], [17, 10], [17, 11]
         ];
         for (const [y, x] of positions) {
             if (map[y] && map[y][x] !== undefined) {
